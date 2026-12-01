@@ -48,7 +48,10 @@ button,input,textarea,select{font:inherit}
 /* Thin Metallic Gold Rectangular Frame */
 .gold-frame{
   position:absolute;
-  top:34px;bottom:34px;left:32px;right:32px;
+  top:max(24px,env(safe-area-inset-top,24px));
+  bottom:max(24px,env(safe-area-inset-bottom,24px));
+  left:clamp(18px,5.5vw,32px);
+  right:clamp(18px,5.5vw,32px);
   border:2px solid var(--gold);
   box-shadow:
     inset 0 0 0 1px rgba(255,253,248,.65),
@@ -71,12 +74,14 @@ button,input,textarea,select{font:inherit}
   position:absolute;pointer-events:none;
   filter:drop-shadow(0 4px 8px rgba(61,47,40,.12));
 }
-.art-tl{top:0;left:0;width:190px;height:260px}
-.art-tr{top:0;right:0;width:195px;height:270px}
-.art-bl-couple{bottom:8px;left:6px;width:235px;height:285px;transition:opacity .7s ease,transform .7s ease}
-.art-br{bottom:0;right:0;width:210px;height:230px}
+.art-tl{top:0;left:0;width:clamp(132px,38vw,185px);height:auto}
+.art-tr{top:0;right:0;width:clamp(136px,39vw,190px);height:auto}
+.art-bl-couple{bottom:6px;left:4px;width:clamp(175px,50vw,230px);height:auto;transition:opacity .7s ease,transform .7s ease}
+.art-br{bottom:0;right:0;width:clamp(140px,40vw,200px);height:auto}
 
-.page.compact-fg .art-bl-couple{opacity:.22;transform:scale(.92)}
+.page.compact-fg .art-bl-couple{opacity:.16;transform:scale(.9)}
+.page.show-last-bg .art-bl-couple{opacity:0;pointer-events:none}
+.page.show-last-bg .art-br{opacity:.38}
 
 /* Distant Misty Hills & Mughal Domes for Venue/Date Screen */
 .palace-horizon{
@@ -86,14 +91,15 @@ button,input,textarea,select{font:inherit}
 }
 .page.show-palace .palace-horizon{opacity:1}
 
-/* Custom Full-Page Background Image for ONLY the Countdown Slide (#screen-4) at 40% Opacity */
+/* Custom Full-Page Background Image for ONLY the Countdown Slide (#screen-4) at 40% Opacity (Phone-First Framing) */
 #screen-4{
   background:transparent;
   justify-content:flex-end;
-  padding-bottom:max(54px, 8.5dvh);
+  padding:20px 18px calc(38px + env(safe-area-inset-bottom));
 }
 #screen-4 .card-body{
-  margin:0;
+  margin:0 auto;
+  max-width:100%;
 }
 .last-slide-photo{
   position:fixed;
@@ -115,7 +121,7 @@ button,input,textarea,select{font:inherit}
   width:100%;
   height:100%;
   object-fit:cover;
-  object-position:center 18%;
+  object-position:center 14%;
   display:block;
 }
 
@@ -361,7 +367,7 @@ button,input,textarea,select{font:inherit}
 }
 
 /* Screen 1: Refined Dhanashree & Dhruv Hero Page */
-#screen-1{justify-content:flex-start;padding-top:max(115px,18dvh)}
+#screen-1{justify-content:flex-start;padding-top:clamp(108px,19dvh,165px)}
 .hero-eyebrow{
   font:600 10px/1.5 'Cinzel',serif;
   letter-spacing:.26em;
@@ -498,46 +504,56 @@ button,input,textarea,select{font:inherit}
 .cal-menu a:last-child,.cal-menu button:last-child{border-bottom:0}
 .cal-menu a:hover,.cal-menu button:hover{background:#f5ede1;color:var(--crimson)}
 
-/* Screen 4: Countdown & Closing Family Sign-Off with Animated Namaste Couple */
-.countdown{display:flex;justify-content:center;gap:8px;margin:0 0 12px}
-.countdown div{min-width:62px;padding:11px 5px;background:rgba(255,253,248,.92);border:1px solid rgba(197,155,73,.75);box-shadow:0 6px 16px rgba(61,47,40,.08)}
-.countdown strong{display:block;font:600 22px 'Cinzel',serif;color:var(--crimson)}
-.countdown span{font:600 8px 'Cinzel',serif;letter-spacing:.15em;color:var(--muted);text-transform:uppercase;margin-top:2px;display:block}
+/* Screen 4: Mobile-Optimized Countdown & Closing Family Sign-Off at Bottom */
+.countdown{display:flex;justify-content:center;gap:clamp(6px,2vw,10px);margin:0 0 10px}
+.countdown div{
+  width:clamp(58px,17vw,68px);
+  padding:8px 3px;
+  background:rgba(255,253,248,.92);
+  border:1px solid rgba(197,155,73,.78);
+  box-shadow:0 4px 12px rgba(61,47,40,.08);
+}
+.countdown strong{display:block;font:600 clamp(18px,5.2vw,22px) 'Cinzel',serif;color:var(--crimson)}
+.countdown span{font:600 7.5px 'Cinzel',serif;letter-spacing:.12em;color:var(--muted);text-transform:uppercase;margin-top:2px;display:block}
 
 .closing-signoff{
   display:flex;
-  align-items:center;
+  align-items:flex-end;
   justify-content:center;
-  gap:6px;
-  margin-top:6px;
+  gap:clamp(2px,1.2vw,6px);
+  margin-top:2px;
+  width:100%;
 }
 .closing-text-block{
   text-align:center;
-  flex-shrink:0;
+  flex:0 1 auto;
+  padding-bottom:6px;
 }
 .awaiting-text{
-  font:italic 500 18px/1.35 'Cormorant Garamond',serif;
+  font:italic 500 clamp(15px,4.3vw,17.5px)/1.3 'Cormorant Garamond',serif;
   color:var(--ink);
-  margin:0 0 6px;
+  margin:0 0 4px;
+  white-space:nowrap;
 }
 .family-names{
-  font:600 13.5px/1.45 'Cinzel',serif;
-  letter-spacing:.2em;
+  font:600 clamp(11.5px,3.4vw,13.5px)/1.4 'Cinzel',serif;
+  letter-spacing:.14em;
   color:var(--crimson);
   text-transform:uppercase;
+  white-space:nowrap;
 }
 .family-script{
   font-family:'Alex Brush',cursive;
-  font-size:34px;
+  font-size:clamp(28px,8vw,34px);
   color:#244866;
   line-height:0.95;
-  margin-top:2px;
+  margin-top:1px;
 }
 
-/* GIF-like Continuous Looping Namaste Couple Animations */
+/* GIF-like Continuous Looping Namaste Couple Animations (Sized for Phone Screens) */
 .namaste-figure{
-  width:84px;
-  height:142px;
+  width:clamp(64px,18.5vw,82px);
+  height:clamp(112px,31vw,140px);
   flex-shrink:0;
   overflow:visible;
   filter:drop-shadow(0 4px 8px rgba(61,47,40,.12));
@@ -1580,6 +1596,7 @@ setInterval(tick, 1000);
 
 /* --- Engagement Invitation Analytics Tracker (Links to Google Sheet -> Excel) --- */
 (function initInviteAnalytics() {
+  // Paste your Google Apps Script Web App URL inside the quotes below:
   const TRACKER_URL = 'https://script.google.com/macros/s/AKfycbx542XcymSoS-drHNvfqij7_-5JirD5koHbgTt8hrQQ-Z4Eg_9E5EoB_BydFkqK1XFp3Q/exec';
   if (!TRACKER_URL.startsWith('http')) return;
 
