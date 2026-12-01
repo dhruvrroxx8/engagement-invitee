@@ -86,27 +86,32 @@ button,input,textarea,select{font:inherit}
 }
 .page.show-palace .palace-horizon{opacity:1}
 
-/* Custom Background Image for ONLY the Last Slide (#screen-4) */
-.last-slide-bg{
-  position:absolute;
+/* Custom Full-Page Background Image for ONLY the Countdown Slide (#screen-4) at 40% Opacity */
+#screen-4{
+  background:transparent;
+}
+.last-slide-photo{
+  position:fixed;
   inset:0;
-  background-image:url('image_6f0d68.jpg');
-  background-size:cover;
-  background-position:center 28%;
-  background-repeat:no-repeat;
+  width:100vw;
+  height:100dvh;
+  overflow:hidden;
   opacity:0;
-  transition:opacity 1.1s cubic-bezier(.22,1,.36,1);
-  transform:translate3d(calc(var(--gx) * 0.4), calc(var(--gy) * 0.4), 0) scale(1.06);
+  visibility:hidden;
+  transition:opacity 1.1s cubic-bezier(.22,1,.36,1), visibility 1.1s;
   pointer-events:none;
+  z-index:0;
 }
-.last-slide-bg::after{
-  content:'';
-  position:absolute;
-  inset:0;
-  background:radial-gradient(circle at 50% 48%, rgba(251,247,239,.66) 0%, rgba(245,239,228,.80) 76%, rgba(238,228,212,.90) 100%);
+.page.show-last-bg .last-slide-photo{
+  opacity:0.40;
+  visibility:visible;
 }
-.page.show-last-bg .last-slide-bg{
-  opacity:1;
+.last-slide-photo img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center 24%;
+  display:block;
 }
 
 @keyframes gentleSway{
@@ -147,6 +152,9 @@ button,input,textarea,select{font:inherit}
   opacity:1;
   transform:scale(1);
   filter:blur(0px);
+}
+#screen-4.active{
+  filter:none;
 }
 
 /* Gyro-Responsive Card Body */
@@ -582,7 +590,6 @@ button,input,textarea,select{font:inherit}
 <div class="page" id="pageRoot">
   <!-- Multi-Layer Gyroscope Parallax Stage -->
   <div class="gyro-stage" aria-hidden="true">
-    <div class="last-slide-bg" id="lastSlideBg"></div>
     <div class="gold-frame"></div>
 
     <!-- Misty Hills & Mughal Pavilion Silhouette (visible on Venue/Date screen) -->
@@ -706,6 +713,9 @@ button,input,textarea,select{font:inherit}
       </svg>
     </div>
   </div>
+
+  <!-- Full-Page Background Image (40% Opacity) for Countdown Slide Only -->
+  <div class="last-slide-photo" aria-hidden="true"><img src="WhatsApp Image 2026-11-30 at 23.30.29.jpeg" alt="" onerror="if(!this.dataset.f){this.dataset.f='1';this.src='last-slide-bg.jpg';}else if(this.dataset.f==='1'){this.dataset.f='2';this.src='couple.jpg';}else{this.parentElement.style.display='none';}"></div>
 
   <!-- Top Right Gyro Icon Only (Audio stays always ON without mute button) -->
   <div class="top-controls">
@@ -1565,6 +1575,7 @@ setInterval(tick, 1000);
 
 /* --- Engagement Invitation Analytics Tracker (Links to Google Sheet -> Excel) --- */
 (function initInviteAnalytics() {
+  // Paste your Google Apps Script Web App URL inside the quotes below:
   const TRACKER_URL = 'https://script.google.com/macros/s/AKfycbx542XcymSoS-drHNvfqij7_-5JirD5koHbgTt8hrQQ-Z4Eg_9E5EoB_BydFkqK1XFp3Q/exec';
   if (!TRACKER_URL.startsWith('http')) return;
 
